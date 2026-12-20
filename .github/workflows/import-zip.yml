@@ -1,0 +1,43 @@
+name: Import ZIP
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'luna-supreme-md-free-atualizado.zip'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extrair e sincronizar ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP='luna-supreme-md-free-atualizado.zip'
+          test -f "$ZIP"
+          rm -rf /tmp/extraido
+          mkdir -p /tmp/extraido
+          unzip -q -o "$ZIP" -d /tmp/extraido
+          echo 'Conteudo de topo do ZIP:'
+          find /tmp/extraido -mindepth 1 -maxdepth 2 -print | sort | head -n 200
+          entries=()
+          while IFS= read -r -d '' e; do entries+=("$e"); done < <(find /tmp/extraido -mindepth 1 -maxdepth 1 -print0)
+          SRC=/tmp/extraido
+          if [ "${#entries[@]}" -eq 1 ] && [ -d "${entries[0]}" ]; then SRC="${entries[0]}"; echo "Pasta unica detectada: $SRC"; fi
+          count=$(find "$SRC" -type f | wc -l)
+          echo "Arquivos no ZIP: $count"
+          if [ "$count" -lt 20 ] || [ ! -f "$SRC/package.json" ]; then echo '::error::ZIP nao parece projeto completo; abortando sincronizacao para revisao.'; find "$SRC" -type f -print; exit 1; fi
+          rm -rf "$SRC/.git" "$SRC/__MACOSX" "$SRC/node_modules" "$SRC/auth_info" "$SRC/auth" "$SRC/session" "$SRC/sessions" "$SRC/.env"
+          find "$SRC" -name '.DS_Store' -delete
+          rsync -a --delete --exclude='.git/' --exclude='.github/workflows/import-zip.yml' "$SRC"/ ./
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo 'Sem alteracoes'; exit 0; fi
+          git commit -m 'Atualizar projeto com ZIP extraido (play rapido)'
+          git push
