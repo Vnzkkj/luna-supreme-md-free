@@ -50,7 +50,7 @@
 ### No celular (Termux)
 ```bash
 pkg update && pkg install -y nodejs git ffmpeg
-git clone https://github.com/SEU-USUARIO/luna-supreme-md-free.git
+git clone https://github.com/Vnzkkj/luna-supreme-md-free.git
 cd luna-supreme-md-free
 npm install
 ```
@@ -62,7 +62,7 @@ Escaneia o QR code com o WhatsApp do bot — ou usa `CONNECT_MODE=code` no `conf
 
 ### No PC / hospedagem (Discloud, VPS…)
 ```bash
-git clone https://github.com/SEU-USUARIO/luna-supreme-md-free.git
+git clone https://github.com/Vnzkkj/luna-supreme-md-free.git
 cd luna-supreme-md-free
 npm install
 npm start
