@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;background:#111;font-family:Arial;text-align:center}h2{color:#fff;margin:6px;font-size:22px}canvas{display:block;margin:auto;width:min(96vw,430px);height:auto;background:linear-gradient(#70c5ce,#dff7ff);touch-action:none;border-radius:10px}p{color:#ddd;margin:6px;font-size:14px}</style><h2>🐤 FLAPPY LUNA</h2><canvas id=c width=480 height=480></canvas><p>toca no jogo pra voar • passa entre os canos</p><div style="color:#b79cff;font-size:13px;line-height:1.4;padding:4px">🌙💜 LUNA SUPREME MD<br>👑 Criado por Vn • @viniciuskzl</div><script>
+var x=c.getContext('2d'),y,v,score,best=0,run,over,pipes,spawn,last,overAt,cloudT=0;
+function reset(){y=230;v=0;score=0;run=0;over=0;pipes=[];spawn=0}
+function tap(e){if(e)e.preventDefault();if(over){if(Date.now()-overAt>700){reset();run=1;v=-330}}else{run=1;v=-330}}
+c.addEventListener('pointerdown',tap);
+addEventListener('keydown',function(e){if(e.code=='Space'){e.preventDefault();tap()}});
+function loop(now){requestAnimationFrame(loop);var dt=Math.min(.033,last?(now-last)/1000:.016);last=now;cloudT+=dt;
+x.clearRect(0,0,480,480);x.fillStyle='#fff';
+[70,240,410].forEach(function(a,i){var cx=(a-cloudT*18)%560;if(cx<0)cx+=560;x.beginPath();x.ellipse(cx,60+i*42,46,16,0,0,7);x.fill()});
+if(run&&!over){v+=1150*dt;y+=v*dt;spawn-=dt;if(spawn<=0){pipes.push({x:500,g:90+Math.random()*240,ok:0});spawn=1.55}
+pipes.forEach(function(p){p.x-=185*dt});pipes=pipes.filter(function(p){return p.x>-80});
+pipes.forEach(function(p){if(!p.ok&&p.x<92){p.ok=1;score++;if(score>best)best=score}
+if(p.x<126&&p.x+68>94&&(y-16<p.g||y+16>p.g+155)){over=1;overAt=Date.now()}});
+if(y>448||y<16){over=1;overAt=Date.now();y=Math.max(16,Math.min(448,y))}}
+pipes.forEach(function(p){x.fillStyle='#35a852';x.fillRect(p.x,0,68,p.g);x.fillRect(p.x,p.g+155,68,480);x.fillStyle='#257a3a';x.fillRect(p.x-4,p.g-26,76,26);x.fillRect(p.x-4,p.g+155,76,26)});
+x.fillStyle='#ded895';x.fillRect(0,452,480,28);x.fillStyle='#74bf2e';x.fillRect(0,444,480,12);
+x.save();x.translate(110,y);x.rotate(Math.max(-.4,Math.min(1,v/520)));x.fillStyle='#ffd93b';x.beginPath();x.arc(0,0,19,0,7);x.fill();x.fillStyle='#f5a623';x.beginPath();x.ellipse(-5,5,13,8,-.4,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(8,-6,8,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(11,-6,3.5,0,7);x.fill();x.fillStyle='#ff7b00';x.beginPath();x.moveTo(16,1);x.lineTo(31,6);x.lineTo(16,11);x.fill();x.restore();
+x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#333';x.font='bold 44px Arial';x.strokeText(score,240,62);x.fillText(score,240,62);x.font='17px Arial';x.fillText('recorde '+best,240,90);
+if(!run||over){x.fillStyle='rgba(0,0,0,.42)';x.fillRect(0,0,480,480);x.fillStyle='#fff';x.font='bold 34px Arial';x.fillText(over?'GAME OVER':'TOCA PRA VOAR',240,235);x.font='17px Arial';x.fillText(over?'toca pra jogar de novo':'',240,268)}}
+reset();requestAnimationFrame(loop);
+</script>

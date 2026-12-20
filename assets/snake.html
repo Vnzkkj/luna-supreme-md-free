@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#fff;font-family:Arial;text-align:center}h2{margin:6px;font-size:22px}#s{margin:2px}canvas{display:block;margin:auto;width:min(92vw,400px);height:auto;background:#16213a;touch-action:none;border-radius:12px}button{font-size:24px;margin:3px;padding:7px 20px;border:0;border-radius:12px;background:#7b2ff7;color:#fff;touch-action:none}p{margin:5px;font-size:14px;color:#ccc}</style><h2>🐍 SNAKE LUNA</h2><div id=s>pontos 0</div><canvas id=c width=440 height=440></canvas><div><button data-d="0,-1">⬆️</button></div><div><button data-d="-1,0">⬅️</button><button data-d="0,1">⬇️</button><button data-d="1,0">➡️</button></div><p>desliza no jogo ou usa as setas</p><div style="color:#b79cff;font-size:13px;line-height:1.4;padding:4px">🌙💜 LUNA SUPREME MD<br>👑 Criado por Vn • @viniciuskzl</div><script>
+var x=c.getContext('2d'),snake,dx,dy,queue,food,score,over,run;
+function reset(){snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dx=1;dy=0;queue=[];score=0;over=0;run=0;place();draw()}
+function place(){do{food={x:Math.random()*20|0,y:Math.random()*20|0}}while(snake.some(function(a){return a.x==food.x&&a.y==food.y}))}
+function dir(a,b){if(over){reset();return}var last=queue.length?queue[queue.length-1]:[dx,dy];if(last[0]==-a&&last[1]==-b)return;run=1;if(last[0]==a&&last[1]==b)return;if(queue.length<3)queue.push([a,b])}
+function step(){if(!run||over)return;if(queue.length){var q=queue.shift();dx=q[0];dy=q[1]}
+var h={x:snake[0].x+dx,y:snake[0].y+dy};
+var body=(h.x==food.x&&h.y==food.y)?snake:snake.slice(0,-1);
+if(h.x<0||h.y<0||h.x>19||h.y>19||body.some(function(a){return a.x==h.x&&a.y==h.y})){over=1;draw();return}
+snake.unshift(h);if(h.x==food.x&&h.y==food.y){score+=10;place()}else snake.pop();draw()}
+function draw(){x.clearRect(0,0,440,440);x.strokeStyle='#22335c';x.lineWidth=1;
+for(var i=0;i<=20;i++){x.beginPath();x.moveTo(i*22,0);x.lineTo(i*22,440);x.moveTo(0,i*22);x.lineTo(440,i*22);x.stroke()}
+x.font='20px Arial';x.textAlign='left';x.fillText('🍎',food.x*22+1,food.y*22+19);
+snake.forEach(function(a,i){x.fillStyle=i?'#35d07f':'#7dff9a';x.fillRect(a.x*22+2,a.y*22+2,18,18)});
+s.textContent='pontos '+score+(over?' • GAME OVER — toca numa seta pra reiniciar':run?'':' • toca numa seta pra começar')}
+document.querySelectorAll('button').forEach(function(btn){btn.addEventListener('pointerdown',function(e){e.preventDefault();var d=btn.dataset.d.split(',');dir(+d[0],+d[1])})});
+var sx,sy;
+c.addEventListener('pointerdown',function(e){e.preventDefault();sx=e.clientX;sy=e.clientY});
+c.addEventListener('pointerup',function(e){e.preventDefault();if(sx==null)return;var a=e.clientX-sx,b=e.clientY-sy;sx=null;
+if(Math.max(Math.abs(a),Math.abs(b))<18){if(over)reset();return}
+if(Math.abs(a)>Math.abs(b))dir(a>0?1:-1,0);else dir(0,b>0?1:-1)});
+addEventListener('keydown',function(e){var m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();dir(m[0],m[1])}});
+reset();setInterval(step,150);
+</script>

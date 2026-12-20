@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;background:#faf8ef;color:#776e65;font-family:Arial;text-align:center}h2{margin:4px;font-size:36px}#s{margin:2px}#b{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(92vw,380px);margin:auto;background:#bbada0;padding:8px;border-radius:12px;touch-action:none}.t{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:#cdc1b4;font-size:clamp(22px,8vw,38px);font-weight:bold}.t.big{font-size:clamp(17px,6vw,28px)}button{font-size:24px;margin:3px;padding:6px 19px;border:0;border-radius:10px;background:#8f7a66;color:#fff;touch-action:none}p{margin:5px;font-size:14px}</style><h2>2048</h2><div id=s>pontos 0</div><div id=b></div><div><button data-d="0,-1">⬆️</button></div><div><button data-d="-1,0">⬅️</button><button data-d="0,1">⬇️</button><button data-d="1,0">➡️</button></div><p>desliza no tabuleiro pra juntar os números</p><div style="color:#b79cff;font-size:13px;line-height:1.4;padding:4px">🌙💜 LUNA SUPREME MD<br>👑 Criado por Vn • @viniciuskzl</div><script>
+var g,score,over,won;var colors={2:'#eee4da',4:'#ede0c8',8:'#f2b179',16:'#f59563',32:'#f67c5f',64:'#f65e3b',128:'#edcf72',256:'#edcc61',512:'#edc850',1024:'#edc53f',2048:'#edc22e'};
+function reset(){g=Array(16).fill(0);score=0;over=0;won=0;add();add();draw()}
+function add(){var e=[];for(var i=0;i<16;i++)if(!g[i])e.push(i);if(e.length)g[e[Math.random()*e.length|0]]=Math.random()<.9?2:4}
+function hasMove(){if(g.indexOf(0)>=0)return 1;for(var i=0;i<4;i++)for(var j=0;j<4;j++){if(j<3&&g[i*4+j]==g[i*4+j+1])return 1;if(i<3&&g[i*4+j]==g[(i+1)*4+j])return 1}return 0}
+function draw(){b.innerHTML=g.map(function(v){return '<div class="t'+(v>=1024?' big':'')+'" style="background:'+(colors[v]||'#cdc1b4')+';color:'+(v>4?'#fff':'#776e65')+'">'+(v||'')+'</div>'}).join('');
+s.textContent='pontos '+score+(over?' • sem movimentos — toca numa seta pra reiniciar':won?' • 🎉 chegou no 2048!':'')}
+function line(a){a=a.filter(Boolean);for(var i=0;i<a.length-1;i++)if(a[i]==a[i+1]){a[i]*=2;score+=a[i];if(a[i]==2048)won=1;a.splice(i+1,1)}while(a.length<4)a.push(0);return a}
+function move(dx,dy){if(over){reset();return}var old=g.join(',');
+for(var i=0;i<4;i++){var idx=[];for(var j=0;j<4;j++){var xx=dx?(dx>0?3-j:j):i,yy=dy?(dy>0?3-j:j):i;idx.push(yy*4+xx)}
+var vals=line(idx.map(function(k){return g[k]}));idx.forEach(function(k,j){g[k]=vals[j]})}
+if(g.join(',')!=old){add();if(!hasMove())over=1;draw()}}
+document.querySelectorAll('button').forEach(function(btn){btn.addEventListener('pointerdown',function(e){e.preventDefault();var d=btn.dataset.d.split(',');move(+d[0],+d[1])})});
+var sx,sy;
+b.addEventListener('pointerdown',function(e){e.preventDefault();sx=e.clientX;sy=e.clientY});
+b.addEventListener('pointerup',function(e){e.preventDefault();if(sx==null)return;var a=e.clientX-sx,cc=e.clientY-sy;sx=null;
+if(Math.max(Math.abs(a),Math.abs(cc))<18)return;
+if(Math.abs(a)>Math.abs(cc))move(a>0?1:-1,0);else move(0,cc>0?1:-1)});
+addEventListener('keydown',function(e){var m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();move(m[0],m[1])}});
+reset();
+</script>
