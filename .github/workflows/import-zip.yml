@@ -1,0 +1,40 @@
+name: Import ZIP ffmpeg
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair ZIP e atualizar arquivos
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/update
+          mkdir -p /tmp/update
+          unzip -o luna-free-ffmpeg-update.zip -d /tmp/update
+          echo "Arquivos no ZIP:"
+          find /tmp/update -type f | sort
+          SRC=""
+          while IFS= read -r cfg; do
+            cand="$(dirname "$(dirname "$cfg")")"
+            if [ -f "$cand/package.json" ] && [ -f "$cand/package-lock.json" ] && [ -f "$cand/src/downloader.js" ]; then
+              SRC="$cand"
+              break
+            fi
+          done < <(find /tmp/update -path '*/src/config.js' -type f)
+          test -n "$SRC"
+          echo "Origem: $SRC"
+          cp "$SRC/package.json" package.json
+          cp "$SRC/package-lock.json" package-lock.json
+          cp "$SRC/src/config.js" src/config.js
+          cp "$SRC/src/downloader.js" src/downloader.js
+          rm -f luna-free-ffmpeg-update.zip
+          rm -f .github/workflows/import-zip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- package.json package-lock.json src/config.js src/downloader.js luna-free-ffmpeg-update.zip .github/workflows/import-zip.yml
+          git status --short
+          git commit -m "Atualizar ffmpeg via ZIP (package, config, downloader)"
+          git push
