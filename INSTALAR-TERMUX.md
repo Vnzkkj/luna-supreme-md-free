@@ -28,17 +28,17 @@ BOT_NAME=LUNA SUPREME MD
 OWNER_NAME=Teu nome
 OWNER_INSTAGRAM=@teuinstagram
 OWNER_TIKTOK=@teutiktok
-CONNECT_MODE=qr
-BOT_NUMBER=
+PAIRING_CODE=LUNAMD01
 GEMINI_API_KEY=
 GROQ_API_KEY=
 ```
 
 - `OWNER_NUMBER`: **teu número de dono**, com DDI + DDD, só números,
   sem `+`, sem espaço e sem traço. Exemplo: `5511999999999`.
-- `CONNECT_MODE=qr`: conecta escaneando QR Code (recomendado).
-  Se preferir código de pareamento, usa `CONNECT_MODE=code` e preenche
-  `BOT_NUMBER=` com o número do bot, também só números com DDI + DDD.
+- Não precisa escolher conexão aqui: ao ligar pela primeira vez, o
+  terminal pergunta **1 = QR Code** ou **2 = código de pareamento**.
+  Escolhendo 2, ele pede o número do bot na hora (DDI + DDD, só
+  números) e o código vem personalizado: **LUNA-MD01**.
 - `GEMINI_API_KEY` e `GROQ_API_KEY` são **opcionais** — pode deixar vazio.
 
 **Importante:** se configurar **antes** de copiar, copia a pasta **depois**
@@ -91,8 +91,16 @@ número e nome, do mesmo jeito explicado no passo 2, e salva.
 cd ~/luna && npm start
 ```
 
-Vai aparecer um QR Code na tela. No WhatsApp do **número do bot**:
-**Configurações → Aparelhos conectados → Conectar um aparelho** e escaneia.
+O terminal pergunta como conectar: digita **1** pra QR Code ou **2**
+pra código de pareamento e aperta Enter.
+
+- **1 (QR):** aparece um QR Code na tela. No WhatsApp do **número do
+  bot**: **Configurações → Aparelhos conectados → Conectar um
+  aparelho** e escaneia.
+- **2 (código):** ele pede o número do bot (DDI + DDD, só números) e
+  mostra o código **LUNA-MD01**. No WhatsApp do número do bot:
+  **Configurações → Aparelhos conectados → Conectar um aparelho →
+  Conectar com número de telefone** e digita o código.
 
 Conectou? Testa mandando `!menu` no privado do bot ou num grupo com ele.
 
@@ -118,7 +126,7 @@ antes de ligar o bot.
 | `EACCES: permission denied, symlink ...` | Rodou `npm install` dentro da pasta **Download** | Não instala no Download. Roda o comando do **passo 4**, que copia pra `~/luna` e instala lá |
 | Pasta não encontrada ao copiar | Nome da pasta extraída diferente, ou ZIP não extraído | Extrai o ZIP no Download e confere o nome com `ls ~/storage/downloads` |
 | Bot não reconhece o dono | `OWNER_NUMBER` errado ou com `+`/espaço | Corrige no `~/luna/config.txt`: só números, DDI + DDD, e religa |
-| QR Code não aparece | `CONNECT_MODE=code` sem `BOT_NUMBER`, ou bot já conectado | Volta pra `CONNECT_MODE=qr` ou preenche o `BOT_NUMBER` |
+| QR Code não aparece | Escolheu 2 (código), ou bot já conectado | Liga de novo e escolhe **1**; já conectado não pede QR de novo |
 | Bot cai quando fecha o Termux | Android matando o app | `termux-wake-lock` + tirar otimização de bateria do Termux |
 
 > 🔒 Nunca compartilha a pasta `auth_info/` — ela é a sessão do teu

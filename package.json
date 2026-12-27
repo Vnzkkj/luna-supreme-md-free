@@ -16,7 +16,7 @@
   "main": "src/index.js",
   "name": "luna-supreme-md-free",
   "scripts": {
-    "start": "node src/index.js"
+    "start": "node src/start-free.js"
   },
   "type": "commonjs",
   "version": "1.0.0-free",

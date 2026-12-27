@@ -66,9 +66,11 @@ cd ~ && rm -rf ~/luna && cp -r ~/storage/downloads/luna-supreme-md-free-main ~/l
 cd ~/luna && npm start
 ```
 
-Escaneia o QR code com o WhatsApp do bot — ou usa `CONNECT_MODE=code` +
-`BOT_NUMBER` preenchido no `config.txt` pra conectar por código de pareamento.
-Pra ligar de novo depois, é só `cd ~/luna && npm start`.
+Na primeira ligação o terminal pergunta: **1 = QR Code** ou
+**2 = código de pareamento**. Não precisa editar nada no `config.txt`
+pra isso — escolhendo **2**, ele pede o número do bot na hora e o
+código vem personalizado: **LUNA-MD01**. Pra ligar de novo depois, é
+só `cd ~/luna && npm start` (já conectado, não pergunta de novo).
 
 ### No PC / hospedagem (Discloud, VPS…)
 ```bash
@@ -83,7 +85,7 @@ npm start
 OWNER_NUMBER=COLOQUE_SEU_NUMERO_COM_DDI_E_DDD
 BOT_NAME=LUNA SUPREME MD
 OWNER_NAME=COLOQUE_SEU_NOME
-CONNECT_MODE=qr
+PAIRING_CODE=LUNAMD01
 ```
 Chaves de IA (`GEMINI_API_KEY`, `GROQ_API_KEY`) são opcionais — a Luna já conversa sem elas.
 
