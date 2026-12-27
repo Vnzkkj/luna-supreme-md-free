@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_BAIXAR-LUNAMD_FREE-7b2ff7?style=for-the-badge" alt="Baixar LUNAMD FREE" height="52">
 </a>
 
-**`LUNAMD.FREE.zip`** · v1.0.0 · 19,7 MB · já vem com as dependências
+**`LUNAMD.FREE.zip`** · v1.0.0 · 19,5 MB · já vem com as dependências
 
 > 👆 **É só clicar no botão roxo acima.** Não precisa abrir o botão verde **Code** — o download certo é esse ZIP.
 
@@ -29,13 +29,13 @@
 ## 🚀 Instalar no celular (Termux)
 
 1. **Baixa** o `LUNAMD.FREE.zip` no botão roxo lá em cima.
-2. **Extrai** o ZIP na pasta **Download** do celular — vai aparecer a pasta `luna-free-deps`.
+2. **Extrai** o ZIP na pasta **Download** do celular — vai aparecer a pasta `LUNAMD FREE`.
 3. **Abre o Termux** e cola estes comandos, um de cada vez:
 
 ```bash
 termux-setup-storage
 pkg update && pkg install -y nodejs git ffmpeg
-cd ~ && rm -rf ~/luna && cp -r ~/storage/downloads/luna-free-deps ~/luna && cd ~/luna && npm start
+cd ~ && rm -rf ~/luna && cp -r ~/storage/downloads/"LUNAMD FREE" ~/luna && cd ~/luna && npm start
 ```
 
 > ✅ **Não precisa rodar `npm install`** — as dependências já vêm dentro do ZIP.
