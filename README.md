@@ -48,17 +48,27 @@
 ## 🚀 Como instalar
 
 ### No celular (Termux)
+
+📖 **Passo a passo completo, sem erro: [INSTALAR-TERMUX.md](INSTALAR-TERMUX.md)**
+
+Resumo: baixa o ZIP (**Code → Download ZIP**), extrai na pasta **Download**
+e edita o `config.txt` (teu número com DDI+DDD, só números, e teu nome) —
+pode configurar **antes ou depois** de copiar, só não edita a cópia errada.
+
+⚠️ **Não roda `npm install` dentro da pasta Download** — o Android bloqueia
+e dá erro `EACCES: permission denied, symlink`. Primeiro copia pra dentro
+do Termux, depois instala e liga:
+
 ```bash
+termux-setup-storage
 pkg update && pkg install -y nodejs git ffmpeg
-git clone https://github.com/Vnzkkj/luna-supreme-md-free.git
-cd luna-supreme-md-free
-npm install
+cd ~ && rm -rf ~/luna && cp -r ~/storage/downloads/luna-supreme-md-free-main ~/luna && cd ~/luna && npm install
+cd ~/luna && npm start
 ```
-Edita o `config.txt` (teu número com DDI+DDD e teu nome) e liga:
-```bash
-npm start
-```
-Escaneia o QR code com o WhatsApp do bot — ou usa `CONNECT_MODE=code` no `config.txt` pra conectar por código de pareamento.
+
+Escaneia o QR code com o WhatsApp do bot — ou usa `CONNECT_MODE=code` +
+`BOT_NUMBER` preenchido no `config.txt` pra conectar por código de pareamento.
+Pra ligar de novo depois, é só `cd ~/luna && npm start`.
 
 ### No PC / hospedagem (Discloud, VPS…)
 ```bash
