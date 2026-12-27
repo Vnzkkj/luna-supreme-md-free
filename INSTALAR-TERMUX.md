@@ -23,7 +23,7 @@ Segue **na ordem** — não pula nenhum passo.
 ## 1. Baixa e extrai
 
 1. Clica no **botão roxo** lá em cima e baixa o `LUNAMD.FREE.zip`.
-2. Extrai o ZIP na pasta **Download** do celular. Vai aparecer a pasta `luna-free-deps`.
+2. Extrai o ZIP na pasta **Download** do celular. Vai aparecer a pasta `LUNAMD FREE`.
 3. **Não roda nada dentro dessa pasta ainda.**
 
 ## 2. (Opcional) Configura o `config.txt`
@@ -59,7 +59,7 @@ pkg update && pkg install -y nodejs git ffmpeg
 Cola este comando inteiro e aperta Enter:
 
 ```bash
-cd ~ && rm -rf ~/luna && cp -r ~/storage/downloads/luna-free-deps ~/luna && cd ~/luna && npm start
+cd ~ && rm -rf ~/luna && cp -r ~/storage/downloads/"LUNAMD FREE" ~/luna && cd ~/luna && npm start
 ```
 
 O que ele faz, em ordem: entra na pasta do Termux → apaga uma cópia antiga de `~/luna` se existir → copia a pasta do Download pra `~/luna` → entra nela → liga o bot.
@@ -68,7 +68,7 @@ O que ele faz, em ordem: entra na pasta do Termux → apaga uma cópia antiga de
 >
 > 💡 Por que copiar? O Android bloqueia atalhos (`symlink`) na pasta Download e dá o erro `EACCES: permission denied, symlink`. Dentro do Termux (`~/luna`) isso não acontece.
 
-- Se der erro dizendo que a pasta não existe, o nome extraído está diferente. Roda `ls ~/storage/downloads` pra ver o nome certo e troca `luna-free-deps` no comando pelo nome que aparecer.
+- Se der erro dizendo que a pasta não existe, o nome extraído está diferente. Roda `ls ~/storage/downloads` pra ver o nome certo e troca `LUNAMD FREE` no comando pelo nome que aparecer.
 - ⚠️ Se tu **já tinha o bot conectado** em `~/luna`, esse comando apaga a sessão (`auth_info`) e vai pedir QR de novo. Pra só atualizar sem perder a conexão, não roda esse comando — fala com o suporte antes.
 
 ## 5. Conecta o WhatsApp
