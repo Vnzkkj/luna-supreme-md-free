@@ -1,110 +1,86 @@
-# 🌙💎 LUNA SUPREME MD FREE — instalar no Termux sem erro
+<div align="center">
 
-Segue **na ordem**. O erro mais comum é tentar instalar dentro da pasta
-**Download**: o Android não deixa o `npm` criar os atalhos (`symlink`) ali e
-dá `EACCES: permission denied`. Por isso a pasta é **copiada pra dentro do
-Termux** (`~/luna`) antes de instalar. Não pula essa parte.
+# 🌙💎 LUNA SUPREME MD FREE
 
-> ⚠️ Usa um **número separado** pro bot, nunca teu número principal.
-> Bot não oficial pode restringir o número se mandar spam.
+### Instalar no Termux, sem erro
+
+<a href="https://github.com/Vnzkkj/luna-supreme-md-free/releases/download/v1.0.0/LUNAMD.FREE.zip">
+  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_BAIXAR-LUNAMD_FREE-7b2ff7?style=for-the-badge" alt="Baixar LUNAMD FREE" height="52">
+</a>
+
+**`LUNAMD.FREE.zip`** · v1.0.0 · já vem com as dependências
+
+</div>
+
+> 👆 **O download é só esse botão roxo.** Não precisa abrir o botão verde **Code**.
+>
+> ⚠️ Usa um **número separado** pro bot, nunca teu número principal. Bot não oficial pode restringir o número se mandar spam.
+
+Segue **na ordem** — não pula nenhum passo.
 
 ---
 
-## 1. Baixa e extrai (vai pra Download mesmo, é normal)
+## 1. Baixa e extrai
 
-1. Baixa o ZIP do GitHub: botão verde **Code → Download ZIP**.
-2. Extrai o ZIP na pasta **Download**. Vai aparecer a pasta
-   `luna-supreme-md-free-main`.
+1. Clica no **botão roxo** lá em cima e baixa o `LUNAMD.FREE.zip`.
+2. Extrai o ZIP na pasta **Download** do celular. Vai aparecer a pasta `luna-free-deps`.
 3. **Não roda nada dentro dessa pasta ainda.**
 
-## 2. Configura o `config.txt` — pode ser antes OU depois de copiar
+## 2. (Opcional) Configura o `config.txt`
 
-Abre o `config.txt` que está dentro da pasta extraída (no gerenciador de
-arquivos mesmo) e preenche:
+Pra conectar, não precisa editar nada: escolhendo o **código de pareamento**, o bot pede o número na hora. Mas se quiser deixar teu nome e número prontos, abre o `config.txt` dentro da pasta extraída e preenche:
 
 ```ini
 OWNER_NUMBER=5511999999999
 BOT_NAME=LUNA SUPREME MD
 OWNER_NAME=Teu nome
-OWNER_INSTAGRAM=@teuinstagram
-OWNER_TIKTOK=@teutiktok
 PAIRING_CODE=LUNAMD01
-GEMINI_API_KEY=
-GROQ_API_KEY=
 ```
 
-- `OWNER_NUMBER`: **teu número de dono**, com DDI + DDD, só números,
-  sem `+`, sem espaço e sem traço. Exemplo: `5511999999999`.
-- Não precisa escolher conexão aqui: ao ligar pela primeira vez, o
-  terminal pergunta **1 = QR Code** ou **2 = código de pareamento**.
-  Escolhendo 2, ele pede o número do bot na hora (DDI + DDD, só
-  números) e o código vem personalizado: **LUNA-MD01**.
-- `GEMINI_API_KEY` e `GROQ_API_KEY` são **opcionais** — pode deixar vazio.
+- `OWNER_NUMBER`: teu número com DDI + DDD, **só números** (ex.: `5511999999999`).
+- Chaves de IA (`GEMINI_API_KEY`, `GROQ_API_KEY`) são opcionais — a Luna já conversa sem elas.
 
-**Importante:** se configurar **antes** de copiar, copia a pasta **depois**
-de salvar (passo 4 copia tudo junto, incluindo o `config.txt` já editado).
-Se já copiou, edita o `config.txt` de dentro de `~/luna` — editar o da
-pasta Download depois da cópia **não** muda o bot que está rodando.
+Pode configurar **antes ou depois** de copiar — só não edita a cópia errada.
 
-## 3. Prepara o Termux (só na primeira vez)
+## 3. Prepara o Termux
 
-Abre o Termux, cola este comando e aperta Enter. Quando pedir permissão
-de arquivos, aceita (**Permitir**):
+Abre o Termux e cola estes comandos, um de cada vez:
 
 ```bash
 termux-setup-storage
-```
-
-Depois instala os programas (demora um pouco na primeira vez):
-
-```bash
 pkg update && pkg install -y nodejs git ffmpeg
 ```
 
-## 4. Copia pra dentro do Termux e instala (comando único)
+- `termux-setup-storage`: na janela que abrir, toca em **Permitir**.
+- Se o `pkg update` perguntar algo, aperta **Enter** (ou digita `y` e Enter).
+
+## 4. Copia pra dentro do Termux e liga (comando único)
 
 Cola este comando inteiro e aperta Enter:
 
 ```bash
-cd ~ && rm -rf ~/luna && cp -r ~/storage/downloads/luna-supreme-md-free-main ~/luna && cd ~/luna && npm install
+cd ~ && rm -rf ~/luna && cp -r ~/storage/downloads/luna-free-deps ~/luna && cd ~/luna && npm start
 ```
 
-O que ele faz, em ordem: entra na pasta do Termux → apaga uma cópia antiga
-de `~/luna` se existir → copia a pasta do Download pra `~/luna` → entra
-nela → instala as dependências (`npm install`).
+O que ele faz, em ordem: entra na pasta do Termux → apaga uma cópia antiga de `~/luna` se existir → copia a pasta do Download pra `~/luna` → entra nela → liga o bot.
 
-- Se der erro dizendo que a pasta não existe, o nome extraído está
-  diferente. Roda `ls ~/storage/downloads` pra ver o nome certo e troca
-  `luna-supreme-md-free-main` no comando pelo nome que aparecer.
-- ⚠️ Se tu **já tinha o bot conectado** em `~/luna`, esse comando apaga a
-  sessão (`auth_info`) e vai pedir QR de novo. Pra só atualizar sem perder
-  a conexão, não roda esse comando — fala com o suporte antes.
+> ✅ **Não precisa rodar `npm install`** — as dependências já vêm dentro do ZIP.
+>
+> 💡 Por que copiar? O Android bloqueia atalhos (`symlink`) na pasta Download e dá o erro `EACCES: permission denied, symlink`. Dentro do Termux (`~/luna`) isso não acontece.
 
-## 5. Confere a configuração (se ainda não configurou)
+- Se der erro dizendo que a pasta não existe, o nome extraído está diferente. Roda `ls ~/storage/downloads` pra ver o nome certo e troca `luna-free-deps` no comando pelo nome que aparecer.
+- ⚠️ Se tu **já tinha o bot conectado** em `~/luna`, esse comando apaga a sessão (`auth_info`) e vai pedir QR de novo. Pra só atualizar sem perder a conexão, não roda esse comando — fala com o suporte antes.
 
-Se pulou o passo 2, edita agora o arquivo `~/luna/config.txt` com teu
-número e nome, do mesmo jeito explicado no passo 2, e salva.
+## 5. Conecta o WhatsApp
 
-## 6. Liga o bot
+O terminal pergunta como conectar: digita **1** pra QR Code ou **2** pra código de pareamento e aperta Enter.
 
-```bash
-cd ~/luna && npm start
-```
-
-O terminal pergunta como conectar: digita **1** pra QR Code ou **2**
-pra código de pareamento e aperta Enter.
-
-- **1 (QR):** aparece um QR Code na tela. No WhatsApp do **número do
-  bot**: **Configurações → Aparelhos conectados → Conectar um
-  aparelho** e escaneia.
-- **2 (código):** ele pede o número do bot (DDI + DDD, só números) e
-  mostra o código **LUNA-MD01**. No WhatsApp do número do bot:
-  **Configurações → Aparelhos conectados → Conectar um aparelho →
-  Conectar com número de telefone** e digita o código.
+- **1 (QR):** aparece um QR Code na tela. No WhatsApp do **número do bot**: **Configurações → Aparelhos conectados → Conectar um aparelho** e escaneia.
+- **2 (código):** ele pede o número do bot (DDI + DDD, só números) e mostra o código **LUNA-MD01**. No WhatsApp do número do bot: **Configurações → Aparelhos conectados → Conectar um aparelho → Conectar com número de telefone** e digita o código.
 
 Conectou? Testa mandando `!menu` no privado do bot ou num grupo com ele.
 
-## 7. Pra ligar de novo depois
+## 6. Pra ligar de novo depois
 
 Não precisa instalar nada outra vez. É só:
 
@@ -112,9 +88,7 @@ Não precisa instalar nada outra vez. É só:
 cd ~/luna && npm start
 ```
 
-Pra o Android não fechar o Termux sozinho: desativa a otimização de
-bateria do Termux nas configurações do celular e roda `termux-wake-lock`
-antes de ligar o bot.
+Pra o Android não fechar o Termux sozinho: desativa a otimização de bateria do Termux nas configurações do celular e roda `termux-wake-lock` antes de ligar o bot.
 
 ---
 
@@ -122,16 +96,12 @@ antes de ligar o bot.
 
 | Erro na tela | Causa | Solução |
 |---|---|---|
-| `Cannot find module 'express'` (`MODULE_NOT_FOUND`) | Ligou sem instalar, ou instalou em outra pasta | Roda o comando do **passo 4** inteiro, depois `npm start` |
-| `EACCES: permission denied, symlink ...` | Rodou `npm install` dentro da pasta **Download** | Não instala no Download. Roda o comando do **passo 4**, que copia pra `~/luna` e instala lá |
+| `Cannot find module 'express'` (`MODULE_NOT_FOUND`) | Baixou o ZIP errado ou ligou fora da pasta `~/luna` | Baixa o `LUNAMD.FREE.zip` no botão roxo e roda o comando do **passo 4** inteiro |
+| `EACCES: permission denied, symlink` | Tentou rodar dentro da pasta **Download** | Não roda lá. Roda o comando do **passo 4**, que copia pra `~/luna` e liga de lá |
 | Pasta não encontrada ao copiar | Nome da pasta extraída diferente, ou ZIP não extraído | Extrai o ZIP no Download e confere o nome com `ls ~/storage/downloads` |
-| Bot não reconhece o dono | `OWNER_NUMBER` errado ou com `+`/espaço | Corrige no `~/luna/config.txt`: só números, DDI + DDD, e religa |
-| QR Code não aparece | Escolheu 2 (código), ou bot já conectado | Liga de novo e escolhe **1**; já conectado não pede QR de novo |
-| Bot cai quando fecha o Termux | Android matando o app | `termux-wake-lock` + tirar otimização de bateria do Termux |
 
-> 🔒 Nunca compartilha a pasta `auth_info/` — ela é a sessão do teu
-> WhatsApp. Quem tiver ela, entra na tua conta.
+<div align="center">
 
-### 👑 Criado por Vn • @viniciuskzl
-🌙💎 **LUNA SUPREME MD** 💜 — versão completa com Pix automático e painel:
-[lunasupreme.pages.dev](https://lunasupreme.pages.dev)
+🌙💎 **LUNA SUPREME MD** 💜 — BLACK VIOLET · INTENSE LIQUID GLASS
+
+</div>
