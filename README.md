@@ -18,6 +18,10 @@
 
 </div>
 
+## ⬇️ Download principal — com dependências
+
+> **Baixe pela [Release v1.0.0](/Vnzkkj/luna-supreme-md-free/releases/tag/v1.0.0): [`luna-supreme-md-free-com-dependencias.zip`](/Vnzkkj/luna-supreme-md-free/releases/download/v1.0.0/luna-supreme-md-free-com-dependencias.zip)** — já vem com as dependências incluídas. **Não precisa rodar `npm install`.** Não use o **Code → Download ZIP** como download principal: ele vem sem as dependências.
+
 ---
 
 ## ✨ O que a versão FREE faz
@@ -51,19 +55,16 @@
 
 📖 **Passo a passo completo, sem erro: [INSTALAR-TERMUX.md](INSTALAR-TERMUX.md)**
 
-Resumo: baixa o ZIP (**Code → Download ZIP**), extrai na pasta **Download**
+Resumo: baixa o ZIP **com dependências** pela [**Release v1.0.0**](/Vnzkkj/luna-supreme-md-free/releases/tag/v1.0.0) (`luna-supreme-md-free-com-dependencias.zip`), extrai na pasta **Download** — a pasta extraída é a `luna-free-deps`
 e edita o `config.txt` (teu número com DDI+DDD, só números, e teu nome) —
 pode configurar **antes ou depois** de copiar, só não edita a cópia errada.
 
-⚠️ **Não roda `npm install` dentro da pasta Download** — o Android bloqueia
-e dá erro `EACCES: permission denied, symlink`. Primeiro copia pra dentro
-do Termux, depois instala e liga:
+⚠️ **Não precisa rodar `npm install`** — as dependências já vêm no ZIP da Release. Primeiro copia a pasta `luna-free-deps` pra dentro do Termux (o Android bloqueia symlink na pasta Download, erro `EACCES: permission denied, symlink`), depois é só ligar:
 
 ```bash
 termux-setup-storage
 pkg update && pkg install -y nodejs git ffmpeg
-cd ~ && rm -rf ~/luna && cp -r ~/storage/downloads/luna-supreme-md-free-main ~/luna && cd ~/luna && npm install
-cd ~/luna && npm start
+cd ~ && rm -rf ~/luna && cp -r ~/storage/downloads/luna-free-deps ~/luna && cd ~/luna && npm start
 ```
 
 Na primeira ligação o terminal pergunta: **1 = QR Code** ou
